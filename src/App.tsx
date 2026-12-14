@@ -39,12 +39,12 @@ function UrgencyBar() {
   return <div className="urgency">{pageContent.urgencyBar.text}, {localDate}</div>
 }
 
-function Price({ data }: { data: { previousPrice: string; installmentCount: number; installmentValue: string; cashValue: string } }) {
+function Price({ data }: { data: { previousPrice: string; paymentNote?: string; installmentCount?: number; installmentValue?: string; cashValue: string } }) {
   const ready = data.previousPrice || data.installmentValue || data.cashValue
   return <div className="price" aria-label={ready ? 'Preço da oferta' : 'Preço a definir'}>
-    <span className="price-before"><s>{data.previousPrice ? `De ${data.previousPrice}` : 'Preço anterior a definir'}</s> por apenas</span>
-    <strong>{data.installmentCount && data.installmentValue ? `${data.installmentCount}x de ${data.installmentValue}` : 'Preço a definir'}</strong>
-    <span>ou <b>{data.cashValue || 'valor a definir'}</b> à vista no PIX</span>
+    <span className="price-before"><s>{data.previousPrice ? `De ${data.previousPrice}` : 'Preço anterior a definir'}</s> {data.paymentNote ? "Agora" : "Hoje"} por apenas</span>
+    <strong>{data.installmentCount && data.installmentValue ? `${data.installmentCount}x de ${data.installmentValue}` : data.cashValue || 'Preço a definir'}</strong>
+    <span>{data.paymentNote || <>ou <b>{data.cashValue || 'valor a definir'}</b> à vista no PIX</>}</span>
   </div>
 }
 
@@ -124,7 +124,7 @@ function UpgradeModal({ open, onClose }: { open: boolean; onClose: () => void })
   return <div className="modal-backdrop" onMouseDown={event => event.target === event.currentTarget && onClose()}>
     <div className="modal" ref={dialog} role="dialog" aria-modal="true" aria-labelledby="modal-title">
       <button ref={closeButton} className="close" onClick={onClose} aria-label="Fechar"><X /></button>
-      <span className="eyebrow">{pageContent.offers.popup.eyebrow}</span><p>{pageContent.offers.popup.message}</p><h2 id="modal-title">{pageContent.offers.popup.title}</h2>
+      <h2 id="modal-title">{pageContent.offers.popup.title}</h2><p>{pageContent.offers.popup.message}</p>
       <FeatureList items={pageContent.offers.complete.items} /><Price data={pageContent.offers.popup} />
       <Button href={links.checkoutUpgrade ? withAttributionParams(links.checkoutUpgrade) : undefined}>{pageContent.offers.popup.ctaLabel}</Button>
       <Button kind="secondary" onClick={() => { onClose(); if (links.checkoutSimple) window.location.href = withAttributionParams(links.checkoutSimple) }}>{pageContent.offers.popup.secondaryLabel}</Button>
@@ -137,7 +137,7 @@ type FeatureItem = string | { label: string; value?: string }
 const FeatureList = ({ items }: { items: readonly FeatureItem[] }) => <ul className="feature-list">{items.map(item => {
   const label = typeof item === 'string' ? item : item.label
   const value = typeof item === 'string' ? '' : item.value
-  return <li key={label}><Check aria-hidden="true" /><span>{label}{value && <> <s className="bonus-value">{value}</s></>}</span></li>
+  return <li key={label}><Check aria-hidden="true" /><span>{label}{value && <> <s className="bonus-value">{value}</s> <b>GRÁTIS</b></>}</span></li>
 })}</ul>
 
 function App() {
@@ -161,17 +161,17 @@ function App() {
       if (!canonical) { canonical = document.createElement('link'); canonical.rel = 'canonical'; document.head.append(canonical) }
       canonical.href = seo.canonical
     }
-    Object.entries({ '--brand-primary': theme.brand.primary, '--brand-primary-dark': theme.brand.primaryDark, '--brand-primary-light': theme.brand.primaryLight, '--cta-color': theme.cta.color, '--cta-dark': theme.cta.dark, '--cta-light': theme.cta.light }).forEach(([key, value]) => document.documentElement.style.setProperty(key, value))
+    Object.entries(theme).forEach(([key, value]) => document.documentElement.style.setProperty(key, value))
   }, [])
   return <>
     <UrgencyBar />
     <main>
       <section className="hero"><div className="container hero-inner"><div className="hero-media">{placeholder({ src: pageContent.hero.image, alt: pageContent.hero.imageAlt, label: 'Imagem da Hero', ratio: '3:2' }, true)}</div><h1>{pageContent.hero.headline}</h1><p className="lead">{pageContent.hero.body}</p><div className="hero-action"><Button onClick={() => document.getElementById('ofertas')?.scrollIntoView({ behavior: 'smooth' })}>{pageContent.hero.ctaLabel}</Button><img src={pageContent.hero.securityImage} alt={pageContent.hero.securityImageAlt} /></div></div></section>
       <section className="section section-muted"><div className="container"><h2>{pageContent.results.title}</h2><Carousel /></div></section>
-      <section className="section"><div className="container"><h2>{pageContent.modulesSection.title}</h2><Modules /></div></section>
-      <section className="section section-muted"><div className="container"><h2>{pageContent.bonusesSection.title}</h2><div className="card-grid">{pageContent.bonuses.map(item => <article className="content-card bonus" key={item.eyebrow}><div className="square-media">{placeholder(item)}</div><span className="card-tag">🎁 {item.eyebrow}:</span><h3>{item.title}</h3><p>{item.description}</p>{item.value && <s>{item.value}</s>}</article>)}</div></div></section>
+      <section className="section"><div className="container"><h2>{pageContent.modulesSection.title}</h2><p className="module-intro">{pageContent.modulesSection.body}</p><Modules /></div></section>
+      <section className="section section-muted"><div className="container"><h2>{pageContent.bonusesSection.title}</h2><div className="card-grid">{pageContent.bonuses.map(item => <article className="content-card bonus" key={item.eyebrow}><div className="square-media">{placeholder(item)}</div><span className="card-tag">🎁 {item.eyebrow}:</span><h3>{item.title}</h3><p>{item.description}</p>{item.value && <p>De <s className="bonus-value">{item.value}</s> por <b>GRÁTIS</b></p>}</article>)}</div></div></section>
       <section className="section" id="ofertas"><div className="container"><h2>{pageContent.offersSection.title}</h2><div className="offers">
-        <article className="offer-card"><h3>{pageContent.offers.simple.title}</h3><FeatureList items={pageContent.offers.simple.items} /><Price data={pageContent.offers.simple} /><div className="offer-action"><Button kind="secondary" onClick={() => setModalOpen(true)}>{pageContent.offers.simple.ctaLabel}</Button><img src={pageContent.offersSection.paymentSecurityImage} alt={pageContent.offersSection.paymentSecurityAlt} loading="lazy" /></div></article>
+        <article className="offer-card"><h3>{pageContent.offers.simple.title}</h3><FeatureList items={pageContent.offers.simple.items} /><Price data={pageContent.offers.simple} /><div className="offer-action"><Button onClick={() => setModalOpen(true)}>{pageContent.offers.simple.ctaLabel}</Button><img src={pageContent.offersSection.paymentSecurityImage} alt={pageContent.offersSection.paymentSecurityAlt} loading="lazy" /></div></article>
         <article className="offer-card featured"><span className="offer-badge">{pageContent.offers.complete.badge}</span><h3>{pageContent.offers.complete.title}</h3><FeatureList items={pageContent.offers.complete.items} /><Price data={pageContent.offers.complete} /><div className="offer-action"><Button href={links.checkoutComplete ? withAttributionParams(links.checkoutComplete) : undefined}>{pageContent.offers.complete.ctaLabel}</Button><img src={pageContent.offersSection.paymentSecurityImage} alt={pageContent.offersSection.paymentSecurityAlt} loading="lazy" /></div></article>
       </div></div></section>
       <section className="section section-muted"><div className="container guarantee"><img className="guarantee-seal" src={pageContent.guarantee.image} alt={pageContent.guarantee.imageAlt} loading="lazy" /><div><h2>{pageContent.guarantee.title}</h2><p>{pageContent.guarantee.body}</p></div></div></section>

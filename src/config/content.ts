@@ -1,84 +1,178 @@
 export type MediaItem = { src: string; alt: string; label: string; ratio: '1:1' | '2:3' | '3:2' | '3:4' }
 export type ProductItem = MediaItem & { eyebrow: string; title: string; description: string }
 
+const bonuses = [
+  {
+    src: "/images/bonus-01.webp",
+    alt: "Estrutura de PVC, trena e plano de montagem",
+    label: "Bônus 01",
+    ratio: "1:1" as const,
+    eyebrow: "Bônus 01",
+    title: "PVC do Zero",
+    description: "Descubra quais materiais comprar, como escolher os canos e conexões, realizar os primeiros cortes e fazer os encaixes corretamente, mesmo que nunca tenha trabalhado com PVC na vida.",
+    value: "R$ 29,90"
+  },
+  {
+    src: "/images/bonus-02.webp",
+    alt: "Calculadora e foto de uma casinha para calcular custos",
+    label: "Bônus 02",
+    ratio: "1:1" as const,
+    eyebrow: "Bônus 02",
+    title: "Precificação Lucrativa",
+    description: "Aprenda a calcular os gastos com materiais, o valor da sua mão de obra e quanto cobrar por cada casinha, evitando vender barato demais e desvalorizar seu trabalho.",
+    value: "R$ 37,90"
+  },
+  {
+    src: "/images/bonus-03.webp",
+    alt: "Celular fotografando uma casinha para divulgação",
+    label: "Bônus 03",
+    ratio: "1:1" as const,
+    eyebrow: "Bônus 03",
+    title: "Venda Suas Casinhas Pet",
+    description: "Descubra como divulgar suas casinhas pelo WhatsApp, Instagram e Facebook Marketplace, apresentar seus modelos e buscar suas primeiras encomendas sem precisar abrir uma loja física.",
+    value: "R$ 29,20"
+  }
+]
+
 export const pageContent = {
   urgencyBar: {
     enabled: true,
-    text: 'Válido só hoje dia',
+    text: "Válido só hoje dia"
   },
   hero: {
-    image: '/images/hero-mockup.webp',
-    imageAlt: 'Mockup do produto',
-    headline: '[Diga o que o produto resolve] com o [Nome do Método ou Mecanismo] em apenas [Prazo do Resultado]',
-    body: 'Explique como o método funciona, quais benefícios principais ele entrega e para quem ele é indicado, incluindo uma objeção comum que o produto consegue superar.',
-    ctaLabel: 'ADICIONAR CTA',
-    securityImage: '/images/selos-seguranca-compra.svg',
-    securityImageAlt: 'Selos de compra segura, satisfação garantida e privacidade protegida',
+    image: "/images/hero-mockup.webp",
+    imageAlt: "Kit de projetos de casinhas em PVC para cães e gatos com os três módulos e os três bônus",
+    headline: "97 Projetos atualizados para 2027 de PVC para Fazer e Vender Casinhas de Cães e Gatos com Medidas, Cortes, Lista de Materiais e Montagem Passo a Passo para Começar Ainda Hoje",
+    body: "Transforme simples canos de PVC em casinhas para pets gastando pouco, sem precisar de experiência ou investir em ferramentas caras. Construa para seus próprios animais ou aproveite essa oportunidade para criar uma nova fonte de renda extra trabalhando em casa.",
+    ctaLabel: "QUERO COMEÇAR AGORA",
+    securityImage: "/images/selos-seguranca-compra.svg",
+    securityImageAlt: "Selos de compra segura, satisfação garantida e privacidade protegida"
   },
   results: {
-    title: 'Veja o que estão dizendo sobre o [Produto/Método]',
+    title: "Veja o que é possível construir com os 97 Projetos de Casinhas em PVC!",
     items: Array.from({ length: 6 }, (_, index) => ({
       src: '',
-      alt: `Placeholder: Depoimento ${index + 1} 400×600`,
-      label: `Depoimento ${index + 1} 400×600`,
+      alt: `Placeholder: Projeto ${index + 1} 400×600`,
+      label: `Projeto ${index + 1} 400×600`,
       ratio: '2:3' as const,
-    })),
+    }))
   },
-  modulesSection: { title: 'Tudo o que você receberá assim que confirmar sua compra' },
+  modulesSection: {
+    title: "Veja tudo o que você terá acesso assim que confirmar sua compra!",
+    body: "São 97 projetos atualizados para 2027, reunidos em um único material com medidas, cortes, lista de materiais e montagem passo a passo para você parar de perder tempo procurando tutoriais na internet e começar a construir suas próprias casinhas."
+  },
   modules: [
-    { src: '', alt: 'Módulo 1 320×320', label: 'Módulo 1 320×320', ratio: '1:1' as const, eyebrow: 'Módulo 01', title: 'Titulo do modulo 01', description: 'coloque aqui a descrição do que vai ter nesse modulo' },
-    { src: '', alt: 'Módulo 2 320×320', label: 'Módulo 2 320×320', ratio: '1:1' as const, eyebrow: 'Módulo 02', title: 'Titulo do modulo 02', description: 'coloque aqui a descrição do que vai ter nesse modulo' },
-    { src: '', alt: 'Módulo 3 320×320', label: 'Módulo 3 320×320', ratio: '1:1' as const, eyebrow: 'Módulo 03', title: 'Titulo do modulo 03', description: 'coloque aqui a descrição do que vai ter nesse modulo' },
+    {
+      src: "/images/modulo-01.webp",
+      alt: "Cão em casinha de PVC com telhado azul na varanda",
+      label: "Módulo 01",
+      ratio: "1:1" as const,
+      eyebrow: "Módulo 01",
+      title: "Casinhas para Cães",
+      description: "Construa casinhas para cães de pequeno, médio e grande porte utilizando materiais econômicos e fáceis de encontrar. Escolha entre diferentes tamanhos e modelos para proporcionar mais conforto ao seu cachorro ou produzir sob encomenda."
+    },
+    {
+      src: "/images/modulo-02.webp",
+      alt: "Gato em toca azul de PVC com entrada circular",
+      label: "Módulo 02",
+      ratio: "1:1" as const,
+      eyebrow: "Módulo 02",
+      title: "Casinhas para Gatos",
+      description: "Aprenda a construir tocas, cabaninhas e casinhas aconchegantes para gatos, aproveitando pequenos espaços e criando um cantinho especial para eles descansarem, brincarem e se esconderem."
+    },
+    {
+      src: "/images/modulo-03.webp",
+      alt: "Cão e gato na cabaninha listrada com cortinas",
+      label: "Módulo 03",
+      ratio: "1:1" as const,
+      eyebrow: "Módulo 03",
+      title: "Casinhas Personalizadas e Premium",
+      description: "Produza casinhas suspensas, modelos com telhados diferenciados, tendas e estruturas personalizadas para oferecer produtos exclusivos aos seus clientes, valorizar seu trabalho e ampliar suas possibilidades de renda."
+    }
   ],
-  bonusesSection: { title: 'E você ainda recebe 3 bônus exclusivos' },
-  bonuses: [
-    { src: '', alt: '🎁 Bônus 01 - Incluso na oferta completa 320×320', label: '🎁 Bônus 01 - Incluso na oferta completa 320×320', ratio: '1:1' as const, eyebrow: 'Bônus 01', title: 'Titulo do bônus 01', description: 'coloque aqui a descrição sobre esse bonus completa', value: 'R$ 39,00' },
-    { src: '', alt: '🎁 Bônus 02 - Incluso na oferta completa 320×320', label: '🎁 Bônus 02 - Incluso na oferta completa 320×320', ratio: '1:1' as const, eyebrow: 'Bônus 02', title: 'Titulo do bônus 02', description: 'coloque aqui a descrição sobre esse bonus completa', value: 'R$ 29,00' },
-    { src: '', alt: '🎁 Bônus 03 - Incluso na oferta completa 320×320', label: '🎁 Bônus 03 - Incluso na oferta completa 320×320', ratio: '1:1' as const, eyebrow: 'Bônus 03', title: 'Titulo do bônus 03', description: 'coloque aqui a descrição sobre esse bonus completa', value: 'R$ 29,00' },
-  ],
+  bonusesSection: {
+    title: "E para você começar com ainda mais facilidade, preparei 3 bônus exclusivos!"
+  },
+  bonuses,
   offersSection: {
-    title: 'Escolha sua oferta',
-    paymentSecurityImage: '/images/metodos-pagamento-seguranca.svg',
-    paymentSecurityAlt: 'Métodos de pagamento e selos de compra segura, satisfação garantida e privacidade protegida',
+    title: "Escolha seus projetos e comece a transformar simples canos de PVC em casinhas incríveis para pets!",
+    paymentSecurityImage: "/images/metodos-pagamento-seguranca.svg",
+    paymentSecurityAlt: "Métodos de pagamento e selos de compra segura, satisfação garantida e privacidade protegida"
   },
   offers: {
     simple: {
-      title: 'Oferta Simples',
-      items: ['adicione nome do produto aqui', 'Acesso Vitalício'],
-      previousPrice: 'R$ 97,00', installmentCount: 4, installmentValue: 'R$ 4,89', cashValue: 'R$ 19,90', ctaLabel: 'Oferta Simples',
+      title: "Projetos Simples",
+      items: [
+        "97 Projetos de Casinhas em PVC"
+      ],
+      previousPrice: "R$ 97,00",
+      installmentCount: 4,
+      installmentValue: "R$ 4,89",
+      cashValue: "R$ 19,90",
+      ctaLabel: "PROJETOS SIMPLES"
     },
     complete: {
-      badge: 'Mais Vendido', title: 'Oferta Completa',
+      badge: "MELHOR CUSTO-BENEFÍCIO",
+      title: "Projetos Completos",
       items: [
-        { label: 'adicione nome do produto aqui' },
-        { label: 'Acesso Vitalício' },
-        { label: 'titulo do bonus 1', value: 'R$ 39,00' },
-        { label: 'titulo do bonus 2', value: 'R$ 29,00' },
-        { label: 'titulo do bonus 3', value: 'R$ 29,00' },
+        {
+          label: "97 Projetos de Casinhas em PVC Atualizados para 2027"
+        },
+        {
+          label: "Acesso Vitalício"
+        },
+        ...bonuses.map(({ eyebrow, title, value }) => ({ label: eyebrow + " — " + title, value }))
       ],
-      previousPrice: 'R$ 194,00', installmentCount: 6, installmentValue: 'R$ 5,89', cashValue: 'R$ 29,90', ctaLabel: 'Oferta Completa',
+      previousPrice: "R$ 194,00",
+      installmentCount: 6,
+      installmentValue: "R$ 5,89",
+      cashValue: "R$ 29,90",
+      ctaLabel: "PROJETOS COMPLETOS"
     },
     popup: {
-      eyebrow: 'Espere! Não saia ainda...',
-      message: 'Você escolheu a oferta simples. Desbloqueie agora a Oferta Completa com todos os bônus inclusos:',
-      title: 'Oferta especial', previousPrice: 'R$ 29,90', installmentCount: 5, installmentValue: 'R$ 4,90', cashValue: 'R$ 22,90',
-      ctaLabel: 'COM DESCONTO', secondaryLabel: 'SEM DESCONTO',
-    },
+      title: "ESPERA! JÁ QUE VOCÊ ESCOLHEU A OFERTA SIMPLES...",
+      message: "Que tal levar TODOS os 97 Projetos de Casinhas em PVC + os 3 Bônus Exclusivos pagando ainda menos?",
+      previousPrice: "R$ 194,00",
+      cashValue: "R$ 14,90",
+      paymentNote: "Pagamento único.",
+      ctaLabel: "QUERO APROVEITAR O DESCONTO",
+      secondaryLabel: "Não, prefiro continuar com a Oferta Simples."
+    }
   },
   guarantee: {
-    image: '/images/selo-garantia-7-dias.svg',
-    imageAlt: 'Selo de garantia de 7 dias',
+    image: "/images/selo-garantia-7-dias.svg",
+    imageAlt: "Selo de garantia de 7 dias",
     days: 7,
-    title: '7 Dias de garantia',
-    body: 'Se dentro do prazo de garantia você concluir que o produto não atendeu às suas expectativas, basta solicitar o reembolso. Devolveremos 100% do seu dinheiro, sem burocracia.',
+    title: "Você tem 7 dias para conhecer o material sem correr nenhum risco!",
+    body: "Queremos que você se sinta seguro para dar o primeiro passo e começar a construir suas próprias casinhas em PVC.\n\nPor isso, você terá 7 dias para acessar os materiais, conferir as medidas e conhecer os 97 projetos.\n\nSe por qualquer motivo o conteúdo não atender às suas expectativas, basta solicitar o reembolso dentro desse prazo e devolveremos 100% do seu dinheiro.\n\nO risco é nosso. A oportunidade é sua!"
   },
-  faqSection: { title: 'Perguntas frequentes' },
+  faqSection: {
+    title: "Perguntas frequentes"
+  },
   faq: [
-    { question: 'Sua pergunta 01', answer: 'coloque aqui a resposta para a sua primeira pergunta frequente.' },
-    { question: 'Sua pergunta 02', answer: 'coloque aqui a resposta para a sua segunda pergunta frequente.' },
-    { question: 'Sua pergunta 03', answer: 'coloque aqui a resposta para a sua terceira pergunta frequente.' },
-    { question: 'Sua pergunta 04', answer: 'coloque aqui a resposta para a sua quarta pergunta frequente.' },
-    { question: 'Sua pergunta 05', answer: 'coloque aqui a resposta para a sua quinta pergunta frequente.' },
+    {
+      question: "Preciso ter experiência trabalhando com PVC?",
+      answer: "Não! O material é destinado tanto para quem está começando do zero quanto para quem já trabalha com PVC e deseja ter acesso a novos modelos com medidas e instruções de montagem prontas."
+    },
+    {
+      question: "Posso vender as casinhas que eu produzir?",
+      answer: "Sim! Você poderá construir casinhas para seus próprios animais, presentear amigos e familiares ou vender sob encomenda e buscar uma nova fonte de renda extra."
+    },
+    {
+      question: "Preciso investir muito dinheiro para começar?",
+      answer: "Não é necessário montar uma oficina ou investir em ferramentas caras. Você pode começar em casa, adquirindo apenas os materiais necessários para o primeiro modelo que deseja construir."
+    },
+    {
+      question: "Como vou receber os 97 projetos?",
+      answer: "O material é digital. Após a confirmação do pagamento, você receberá as instruções de acesso para consultar seus projetos pelo celular, computador ou tablet."
+    },
+    {
+      question: "Preciso pagar alguma mensalidade?",
+      answer: "Não! O pagamento é único e seu acesso ao material é vitalício, permitindo que você consulte os projetos sempre que desejar."
+    }
   ],
-  footer: { brand: 'Marcelo Black', copyright: '© 2026 Marcelo Black' },
+  footer: {
+    brand: "Marcelo Black",
+    copyright: "© 2026 Marcelo Black"
+  }
 }
