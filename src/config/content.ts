@@ -107,8 +107,8 @@ export const pageContent = {
       ],
       previousPrice: "R$ 97,00",
       installmentCount: 4,
-      installmentValue: "R$ 4,89",
-      cashValue: "R$ 19,90",
+      installmentValue: "R$ 5,88",
+      cashValue: "R$ 20,89",
       ctaLabel: "PROJETOS SIMPLES"
     },
     complete: {
@@ -124,17 +124,18 @@ export const pageContent = {
         ...bonuses.map(({ eyebrow, title, value }) => ({ label: eyebrow + " — " + title, value }))
       ],
       previousPrice: "R$ 194,00",
-      installmentCount: 6,
-      installmentValue: "R$ 5,89",
-      cashValue: "R$ 29,90",
+      installmentCount: 4,
+      installmentValue: "R$ 8,70",
+      cashValue: "R$ 30,89",
       ctaLabel: "PROJETOS COMPLETOS"
     },
     popup: {
       title: "ESPERA! JÁ QUE VOCÊ ESCOLHEU A OFERTA SIMPLES...",
       message: "Que tal levar TODOS os 97 Projetos de Casinhas em PVC + os 3 Bônus Exclusivos pagando ainda menos?",
       previousPrice: "R$ 194,00",
-      cashValue: "R$ 14,90",
-      paymentNote: "Pagamento único.",
+      installmentCount: 4,
+      installmentValue: "R$ 6,72",
+      cashValue: "R$ 23,89",
       ctaLabel: "QUERO APROVEITAR O DESCONTO",
       secondaryLabel: "Não, prefiro continuar com a Oferta Simples."
     }
