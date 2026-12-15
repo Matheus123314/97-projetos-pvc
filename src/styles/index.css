@@ -29,7 +29,3 @@ footer { padding-block:48px; border-top:1px solid var(--border-soft); background
 footer { background:var(--background-dark); color:var(--text-on-dark) }
 .button { overflow-wrap:anywhere }
 .cta-initial-q::first-letter { font-family:Arial, sans-serif; font-size:.95em }
-
-@media (max-width:767px) {
-  .hero-action .button { font-size:18px; padding:14px 8px }
-}
