@@ -34,3 +34,27 @@
   .carousel { overflow-x:auto; scrollbar-width:none }
   .result-card[aria-hidden="true"] { display:none }
 }
+
+/* Oferta completa e desconto do modal */
+.offer-card.featured, .modal {
+  --brand-primary: var(--text-on-dark);
+  --text-title: var(--text-on-dark);
+  --brand-primary-light: var(--offer-highlight);
+  --discount: var(--discount-on-dark);
+  background: linear-gradient(115deg, var(--offer-deep), var(--background-dark), var(--offer-teal), var(--offer-deep));
+  background-size: 260% 100%;
+  color: var(--text-on-dark);
+}
+.featured .offer-badge {
+  background: var(--offer-highlight);
+  color: var(--background-dark);
+}
+:is(.featured, .modal) :is(.feature-list svg, .feature-list b, .price strong, .price b) {
+  color: var(--offer-highlight);
+}
+:is(.featured, .modal) .bonus-value { white-space:nowrap }
+.featured .offer-action img { filter:invert(1) }
+.modal .close, .modal .button-secondary:hover { color:var(--background-dark) }
+@media (prefers-reduced-motion:no-preference) {
+  .offer-card.featured, .modal { animation:cta-glow 9s ease-in-out infinite }
+}
