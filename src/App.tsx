@@ -61,44 +61,77 @@ function Price({ data }: { data: { previousPrice: string; paymentNote?: string; 
 
 function Carousel() {
   const ref = useRef<HTMLDivElement>(null)
-  const items = [...pageContent.results.items, ...pageContent.results.items, ...pageContent.results.items]
-  const segmentWidth = () => {
-    const first = ref.current?.children[0]
-    const next = ref.current?.children[pageContent.results.items.length]
-    return first && next ? next.getBoundingClientRect().left - first.getBoundingClientRect().left : 0
-  }
-
+  const items = [...pageContent.results.items, ...pageContent.results.items]
   useEffect(() => {
-    const element = ref.current
-    if (!element) return
-    const initialize = () => element.scrollTo({ left: segmentWidth() })
-    initialize()
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    let frame = 0
-    let previousTime = performance.now()
-    const animate = (time: number) => {
-      const segment = segmentWidth()
-      if (segment) {
-        element.scrollLeft += ((time - previousTime) / 1000) * 75
-        if (element.scrollLeft >= segment * 2) element.scrollLeft -= segment
-      }
-      previousTime = time
-      frame = window.requestAnimationFrame(animate)
+    const track = ref.current
+    const viewport = track?.parentElement
+    if (!track || !viewport) return
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const speed = 75 / 1000 // pixels por milissegundo
+    let animation: Animation | undefined
+    let duration = 0
+    let pointer: number | null = null
+    let lastX = 0
+
+    function update() {
+      const viewport = track?.parentElement
+    if (!track || !viewport) return
+      const first = track.children[0]
+      const next = track.children[pageContent.results.items.length]
+      if (!first || !next) return
+      const width = next.getBoundingClientRect().left - first.getBoundingClientRect().left
+      const progress = duration ? (Number(animation?.currentTime ?? 0) % duration) / duration : 0
+      animation?.cancel()
+      animation = undefined
+      pointer = null
+      if (motion.matches || !width) return
+
+      duration = width / speed
+      animation = track.animate(
+        [{ transform: 'translate3d(0,0,0)' }, { transform: 'translate3d(-' + width + 'px,0,0)' }],
+        { duration, iterations: Infinity, easing: 'linear' },
+      )
+      animation.currentTime = progress * duration
     }
-    const observer = new ResizeObserver(initialize)
-    observer.observe(element)
-    if (!reduceMotion) frame = window.requestAnimationFrame(animate)
-    window.addEventListener('resize', initialize)
+
+    const start = (event: PointerEvent) => {
+      if (!animation || !event.isPrimary || event.button !== 0) return
+      viewport.setPointerCapture(event.pointerId)
+      pointer = event.pointerId
+      lastX = event.clientX
+      animation.pause()
+    }
+    const move = (event: PointerEvent) => {
+      if (!animation || pointer !== event.pointerId) return
+      const time = Number(animation.currentTime) + (lastX - event.clientX) / speed
+      animation.currentTime = ((time % duration) + duration) % duration
+      lastX = event.clientX
+    }
+    const end = (event: PointerEvent) => {
+      if (pointer !== event.pointerId) return
+      pointer = null
+      animation?.play()
+    }
+
+    const observer = new ResizeObserver(update)
+    observer.observe(track)
+    motion.addEventListener('change', update)
+    viewport.addEventListener('pointerdown', start)
+    viewport.addEventListener('pointermove', move)
+    viewport.addEventListener('lostpointercapture', end)
     return () => {
-      if (frame) window.cancelAnimationFrame(frame)
+      animation?.cancel()
       observer.disconnect()
-      window.removeEventListener('resize', initialize)
+      motion.removeEventListener('change', update)
+      viewport.removeEventListener('pointerdown', start)
+      viewport.removeEventListener('pointermove', move)
+      viewport.removeEventListener('lostpointercapture', end)
     }
   }, [])
 
   return <div className="carousel-wrap">
-    <div className="carousel" ref={ref} aria-label="Galeria de resultados">
-      {items.map((item, index) => <article className="result-card" aria-hidden={index < pageContent.results.items.length || index >= pageContent.results.items.length * 2} key={index}>{placeholder(item)}</article>)}
+    <div className="carousel" onDragStart={event => event.preventDefault()} ref={ref} aria-label="Galeria de resultados">
+      {items.map((item, index) => <article className="result-card" aria-hidden={index >= pageContent.results.items.length} key={index}>{placeholder(item)}</article>)}
     </div>
   </div>
 }
@@ -192,7 +225,6 @@ function App() {
       <section className="section section-muted"><div className="container guarantee"><img className="guarantee-seal" src={pageContent.guarantee.image} alt={pageContent.guarantee.imageAlt} loading="lazy" /><div><h2>{pageContent.guarantee.title}</h2><p>{renderText(pageContent.guarantee.body)}</p></div></div></section>
       <section className="section"><div className="container narrow"><h2>{pageContent.faqSection.title}</h2><div className="faq">{pageContent.faq.map((item, index) => { const expanded = faqOpen === index; return <div className="faq-item" key={item.question}><button onClick={() => setFaqOpen(expanded ? null : index)} aria-expanded={expanded} aria-controls={`faq-${index}`}><span>{item.question}</span>{expanded ? <Minus /> : <Plus />}</button><div id={`faq-${index}`} hidden={!expanded}><p>{item.answer}</p></div></div> })}</div></div></section>
     </main>
-    <footer><div className="container"><strong>{pageContent.footer.brand}</strong><p>{pageContent.footer.copyright}</p><nav aria-label="Links legais">{links.privacy && <a href={links.privacy}>Privacidade</a>}{links.terms && <a href={links.terms}>Termos</a>}{links.support && <a href={links.support}>Suporte</a>}</nav></div></footer>
     <UpgradeModal open={modalOpen} onClose={() => setModalOpen(false)} />
   </>
 }

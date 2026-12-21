@@ -173,8 +173,4 @@ export const pageContent = {
       answer: "Não! O pagamento é único e seu acesso ao material é vitalício, permitindo que você consulte os projetos sempre que desejar."
     }
   ],
-  footer: {
-    brand: "Marcelo Black",
-    copyright: "© 2026 Marcelo Black"
-  }
 }
