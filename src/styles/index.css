@@ -30,3 +30,4 @@ footer { background:var(--background-dark); color:var(--text-on-dark) }
 .button { overflow-wrap:anywhere }
 .capital-q { font-family:Arial, sans-serif; font-size:.95em }
 .result-card img { width:auto; max-width:100%; margin-inline:auto; object-fit:contain; border-radius:inherit }
+.section-results { background:var(--background-results) }

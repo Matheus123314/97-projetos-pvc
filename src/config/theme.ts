@@ -8,6 +8,7 @@ export const theme = {
   '--text-body': petroleum,
   '--background-white': '#FFFAF3',
   '--background-section': '#F5EBDD',
+  '--background-results': '#FFFFFF',
   '--background-card': sand,
   '--border-soft': sand,
   '--accent': '#E87832',
