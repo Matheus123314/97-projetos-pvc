@@ -50,12 +50,13 @@ export const pageContent = {
   },
   results: {
     title: "Veja o que é possível construir com os 97 Projetos de Casinhas em PVC!",
-    items: Array.from({ length: 6 }, (_, index) => ({
-      src: '',
-      alt: `Placeholder: Projeto ${index + 1} 400×600`,
-      label: `Projeto ${index + 1} 400×600`,
-      ratio: '2:3' as const,
-    }))
+    items: [
+      { src: '/images/depoimento-01.webp', label: 'Rafael', alt: 'Rafael conta que a montagem foi tranquila e mostra a gata dentro da toca de PVC.' },
+      { src: '/images/depoimento-02.webp', label: 'Diego', alt: 'Diego mostra duas casinhas, uma verde e outra terracota, e conta que a irmã encomendou uma delas.' },
+      { src: '/images/depoimento-03.webp', label: 'Luana', alt: 'Luana reaproveitou tecido de um toldo e mostra a Mel descansando na cama suspensa azul.' },
+      { src: '/images/depoimento-04.webp', label: 'Camila', alt: 'Camila mostra Bento com seu cobertor na casinha de telhado azul e agradece a ajuda na escolha do tamanho.' },
+      { src: '/images/depoimento-05.webp', label: 'Bia', alt: 'Bia mostra o gato na cabaninha de tecido listrado e conta que ela coube no espaço disponível.' },
+    ].map(item => ({ ...item, ratio: '2:3' as const }))
   },
   modulesSection: {
     title: "Veja tudo o que você terá acesso assim que confirmar sua compra!",

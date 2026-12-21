@@ -62,7 +62,11 @@ function Price({ data }: { data: { previousPrice: string; paymentNote?: string; 
 function Carousel() {
   const ref = useRef<HTMLDivElement>(null)
   const items = [...pageContent.results.items, ...pageContent.results.items, ...pageContent.results.items]
-  const segmentWidth = () => (ref.current?.scrollWidth ?? 0) / 3
+  const segmentWidth = () => {
+    const first = ref.current?.children[0]
+    const next = ref.current?.children[pageContent.results.items.length]
+    return first && next ? next.getBoundingClientRect().left - first.getBoundingClientRect().left : 0
+  }
 
   useEffect(() => {
     const element = ref.current
