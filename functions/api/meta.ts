@@ -35,13 +35,15 @@ export async function onRequestPost({ request, env }: Context) {
     },
   }]
 
+  let upstream = 0
   try {
     const response = await fetch('https://graph.facebook.com/v25.0/' + tracking.metaPixelId + '/events', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + env.META_CAPI_TOKEN },
-      body: JSON.stringify({ data }),
-      redirect: 'error',
+      headers: { Accept: 'application/json', 'User-Agent': 'MetaConversions/1.0' },
+      body: new URLSearchParams({ data: JSON.stringify(data), access_token: env.META_CAPI_TOKEN }),
+      redirect: 'manual',
     })
+    upstream = response.status
     const result = await response.json<{ events_received?: number; error?: { code?: number } }>()
     if (response.ok && result.events_received === 1) return new Response(null, { status: 204 })
     const code = result.error?.code
@@ -52,5 +54,5 @@ export async function onRequestPost({ request, env }: Context) {
   } catch {
     console.warn('Falha de comunicação com a Meta')
   }
-  return new Response(null, { status: 502 })
+  return new Response(null, { status: 502, headers: { 'X-Upstream-Status': String(upstream) } })
 }
