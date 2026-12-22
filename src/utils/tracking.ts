@@ -27,5 +27,19 @@ export function initializeTracking() {
   document.head.append(script)
 
   fbq('init', tracking.metaPixelId)
-  fbq('track', 'PageView')
+  trackMetaEvent('PageView')
+}
+
+export function trackMetaEvent(name: typeof tracking.metaEvents[number]) {
+  if (!tracking.metaPixelId || !window.isSecureContext) return
+  const id = crypto.randomUUID()
+  window.fbq?.('track', name, {}, { eventID: id })
+  void fetch(tracking.metaEndpoint, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ name, id }),
+    keepalive: true,
+  }).catch(() => {
+    // O checkout deve funcionar mesmo quando o rastreamento é bloqueado.
+  })
 }
