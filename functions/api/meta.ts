@@ -44,7 +44,11 @@ export async function onRequestPost({ request, env }: Context) {
     })
     const result = await response.json<{ events_received?: number; error?: { code?: number } }>()
     if (response.ok && result.events_received === 1) return new Response(null, { status: 204 })
-    console.warn('Meta CAPI', response.status, result.error?.code)
+    const code = result.error?.code
+    console.warn('Meta CAPI', response.status, code)
+    if (typeof code === 'number') {
+      return new Response(null, { status: 502, headers: { 'X-Meta-Error-Code': String(code) } })
+    }
   } catch {
     console.warn('Falha de comunicação com a Meta')
   }
