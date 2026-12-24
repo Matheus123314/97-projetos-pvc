@@ -37,7 +37,7 @@ const bonuses = [
 export const pageContent = {
   urgencyBar: {
     enabled: true,
-    text: "Válido só hoje dia"
+    text: "Disponível somente hoje"
   },
   hero: {
     image: "/images/hero-mockup.webp",
