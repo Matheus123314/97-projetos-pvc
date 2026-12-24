@@ -5,7 +5,6 @@ import { links } from './config/links'
 import { seo } from './config/seo'
 import { theme } from './config/theme'
 import { withAttributionParams } from './utils/attribution'
-import { trackMetaEvent } from './utils/tracking'
 
 const placeholder = (item: MediaItem, priority = false) => item.src ? (
   <img src={item.src} alt={item.alt} loading={priority ? 'eager' : 'lazy'} fetchPriority={priority ? 'high' : 'auto'} />
@@ -24,7 +23,7 @@ function Button({ children, onClick, href, kind = 'primary' }: { children: React
   const label = typeof children === 'string' && children.includes('Q')
     ? <span>{renderText(children)}</span>
     : children
-  return href ? <a className={className} href={href} onClick={() => trackMetaEvent('InitiateCheckout')}>{label}</a> : <button className={className} type="button" onClick={onClick} disabled={!onClick}>{label}</button>
+  return href ? <a className={className} href={href}>{label}</a> : <button className={className} type="button" onClick={onClick} disabled={!onClick}>{label}</button>
 }
 
 function UrgencyBar() {
@@ -179,7 +178,6 @@ function UpgradeModal({ open, onClose }: { open: boolean; onClose: () => void })
       <Button kind="secondary" onClick={() => {
         onClose()
         if (!links.checkoutSimple) return
-        trackMetaEvent('InitiateCheckout')
         window.location.href = withAttributionParams(links.checkoutSimple)
       }}>{pageContent.offers.popup.secondaryLabel}</Button>
     </div>

@@ -30,7 +30,7 @@ export function initializeTracking() {
   trackMetaEvent('PageView')
 }
 
-export function trackMetaEvent(name: typeof tracking.metaEvents[number]) {
+function trackMetaEvent(name: typeof tracking.metaEvents[number]) {
   if (!tracking.metaPixelId || !window.isSecureContext) return
   const id = crypto.randomUUID()
   window.fbq?.('track', name, {}, { eventID: id })
