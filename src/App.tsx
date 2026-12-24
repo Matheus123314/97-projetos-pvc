@@ -27,27 +27,28 @@ function Button({ children, onClick, href, kind = 'primary' }: { children: React
 }
 
 function UrgencyBar() {
-  const formatDate = () => new Intl.DateTimeFormat('pt-BR', {
-    day: 'numeric', month: 'long', year: 'numeric',
-  }).format(new Date())
-  const [localDate, setLocalDate] = useState(formatDate)
+  const [now, setNow] = useState(() => new Date())
 
   useEffect(() => {
     let timer: ReturnType<typeof setTimeout>
-    const scheduleNextDay = () => {
-      const now = new Date()
-      const nextDay = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1)
-      timer = setTimeout(() => {
-        setLocalDate(formatDate())
-        scheduleNextDay()
-      }, nextDay.getTime() - now.getTime() + 100)
+    const refresh = () => {
+      clearTimeout(timer)
+      const current = new Date()
+      setNow(current)
+      timer = setTimeout(refresh, 60000 - current.getTime() % 60000)
     }
-    scheduleNextDay()
-    return () => clearTimeout(timer)
+    refresh()
+    document.addEventListener('visibilitychange', refresh)
+    return () => {
+      clearTimeout(timer)
+      document.removeEventListener('visibilitychange', refresh)
+    }
   }, [])
 
   if (!pageContent.urgencyBar.enabled) return null
-  return <div className="urgency">{pageContent.urgencyBar.text} — {localDate}</div>
+  const date = now.toLocaleDateString('pt-BR', { dateStyle: 'long' })
+  const time = now.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+  return <div className="urgency">{pageContent.urgencyBar.text} — {date} ·&nbsp;{time}</div>
 }
 
 function Price({ data }: { data: { previousPrice: string; paymentNote?: string; installmentCount?: number; installmentValue?: string; cashValue: string } }) {
